@@ -1,0 +1,343 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-13 00:09+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != "
+"11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % "
+"100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
+"(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+
+#: config/settings.py:139 src/user/enumerations.py:5
+msgid "Ukrainian"
+msgstr ""
+
+#: config/settings.py:140 src/user/enumerations.py:6
+msgid "Russian"
+msgstr ""
+
+#: src/core/templates/main/base.html:79
+msgid "Афиша"
+msgstr "Афіша"
+
+#: src/core/templates/main/base.html:80
+msgid "Расписание"
+msgstr "Розклад"
+
+#: src/core/templates/main/base.html:81
+msgid "Скоро"
+msgstr "Скоро"
+
+#: src/core/templates/main/base.html:82
+msgid "Кинотеатры"
+msgstr "Кінотеатри"
+
+#: src/core/templates/main/base.html:83
+msgid "Новости"
+msgstr "Новини"
+
+#: src/core/templates/main/base.html:84
+msgid "Акции"
+msgstr "Акції"
+
+#: src/core/templates/main/base.html:87
+msgid "Страницы"
+msgstr "Сторінки"
+
+#: src/core/templates/main/base.html:89
+msgid "Про кинотеатр"
+msgstr "Про кінотеатр"
+
+#: src/core/templates/main/base.html:90
+msgid "Кафе-бар"
+msgstr "Кафе-бар"
+
+#: src/core/templates/main/base.html:91
+msgid "Vip-зал"
+msgstr "Vip-зал"
+
+#: src/core/templates/main/base.html:92
+msgid "Детская комнате"
+msgstr "Дитяча кімната"
+
+#: src/core/templates/main/base.html:93
+msgid "Реклама"
+msgstr "Реклама"
+
+#: src/core/templates/main/base.html:94
+msgid "Конкакты"
+msgstr "Контакти"
+
+#: src/core/templates/main/base.html:122
+msgid "Здравствуйте"
+msgstr "Вітаю"
+
+#: src/core/templates/main/base.html:124
+msgid "Выйти с аккаунта"
+msgstr "Вийти з акаунта"
+
+#: src/core/templates/main/base.html:127
+msgid "Мой аккаунт"
+msgstr "Мій акаунт"
+
+#: src/core/templates/main/base.html:131
+msgid "Админ панель"
+msgstr "Адмін панель"
+
+#: src/core/templates/main/base.html:138
+msgid "Войти в аккаунт"
+msgstr "Увійти в акаунт"
+
+#: src/core/templates/main/base.html:141
+msgid "Создать аккаунт"
+msgstr "Створити акаунт"
+
+#: src/core/templates/main/base.html:158
+msgid "All rights reserved."
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:11
+msgid "Выберите места"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:12
+#, fuzzy
+#| msgid "Vip-зал"
+msgid "Зал"
+msgstr "Vip-зал"
+
+#: src/main/templates/main/booking/booking.html:18
+msgid "Экран"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:36
+msgid "Свободно"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:37
+msgid "Выбрано"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:38
+msgid "Занято"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:47
+msgid "Билеты"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:52
+#: src/main/templates/main/booking/booking.html:323
+msgid "Не выбрано"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:60
+msgid "Количество билетов"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:64
+msgid "Цена за покупку билета:"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:68
+msgid "Цена за бронирование билета:"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:77
+msgid "Всего (Бронирование):"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:81
+msgid "ИЛИ"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:84
+msgid "Всего (Покупка):"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:92
+#: src/main/templates/main/booking/booking.html:367
+msgid "Забронировать билеты (3 ГРН каждый)"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:95
+msgid "Купить билеты"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:95
+msgid "ГРН каждый"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:326
+msgid "место"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:338
+msgid "Обработка..."
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:354
+msgid "Всего:"
+msgstr ""
+
+#: src/main/templates/main/booking/booking.html:367
+#, python-brace-format
+msgid "Купить билеты (${ticketPrice} грн каждый)"
+msgstr ""
+
+#: src/main/templates/main/cinemas/cinema.html:24
+msgid "Заллы"
+msgstr ""
+
+#: src/main/templates/main/cinemas/cinema.html:29
+msgid "Название / Номер"
+msgstr ""
+
+#: src/main/templates/main/cinemas/cinema.html:42
+msgid "Нет зал."
+msgstr ""
+
+#: src/main/templates/main/cinemas/cinema.html:65
+#: src/main/templates/main/cinemas/hall.html:41
+msgid "Нет сеансов."
+msgstr ""
+
+#: src/main/templates/main/cinemas/list.html:7
+#: src/main/templates/main/timetable/timetable.html:10
+#, fuzzy
+#| msgid "Про кинотеатр"
+msgid "Все кинотеатры"
+msgstr "Про кінотеатр"
+
+#: src/main/templates/main/cinemas/list.html:21
+#: src/main/templates/main/main_page/main_page.html:86
+#: src/main/templates/main/main_page/main_page.html:117
+#: src/main/templates/main/news/list.html:21
+#: src/main/templates/main/promotions/list.html:20
+#: src/main/templates/main/soon/soon.html:33
+msgid "Подробнее"
+msgstr "Докладніше"
+
+#: src/main/templates/main/cinemas/list.html:28
+#, fuzzy
+#| msgid "Про кинотеатр"
+msgid "Нет кинотеатров."
+msgstr "Про кінотеатр"
+
+#: src/main/templates/main/main_page/main_page.html:17
+msgid "Главная"
+msgstr "Головна"
+
+#: src/main/templates/main/main_page/main_page.html:68
+#: src/main/templates/main/poster/poster.html:18
+msgid "Сейчас в прокате"
+msgstr "Зараз в прокаті"
+
+#: src/main/templates/main/main_page/main_page.html:95
+#: src/main/templates/main/poster/poster.html:42
+msgid "Нет текущих фильмов"
+msgstr "Нема зараз фільмів"
+
+#: src/main/templates/main/main_page/main_page.html:100
+msgid "Смотрите скоро"
+msgstr "Дивіться скоро"
+
+#: src/main/templates/main/main_page/main_page.html:126
+msgid "Нет ближайших фильмов."
+msgstr "Нема майбутніх фільмів"
+
+#: src/main/templates/main/news/list.html:7
+#: src/main/templates/main/promotions/list.html:6
+#, fuzzy
+#| msgid "Новости"
+msgid "Все новости"
+msgstr "Новини"
+
+#: src/main/templates/main/news/list.html:28
+#, fuzzy
+#| msgid "Новости"
+msgid "Нет новостей."
+msgstr "Новини"
+
+#: src/main/templates/main/page/contacts.html:6
+#, fuzzy
+#| msgid "Конкакты"
+msgid "Контакты"
+msgstr "Контакти"
+
+#: src/main/templates/main/page/contacts.html:21
+msgid "Нет контактов."
+msgstr ""
+
+#: src/main/templates/main/poster/movie_card.html:15
+msgid "Сеансы"
+msgstr ""
+
+#: src/main/templates/main/poster/poster.html:34
+msgid "Купить"
+msgstr ""
+
+#: src/main/templates/main/promotions/list.html:27
+msgid "Нет акций."
+msgstr ""
+
+#: src/main/templates/main/soon/soon.html:17
+#, fuzzy
+#| msgid "Сейчас в прокате"
+msgid "Скоро в прокате"
+msgstr "Зараз в прокаті"
+
+#: src/main/templates/main/soon/soon.html:41
+#, fuzzy
+#| msgid "Нет ближайших фильмов."
+msgid "Нет ближайших фильмов"
+msgstr "Нема майбутніх фільмів"
+
+#: src/main/templates/main/timetable/timetable.html:21
+msgid "Все залы"
+msgstr ""
+
+#: src/main/templates/main/timetable/timetable.html:32
+msgid "Все фильмы"
+msgstr ""
+
+#: src/main/templates/main/timetable/timetable.html:80
+msgid "Нет сессий."
+msgstr ""
+
+#: src/user/enumerations.py:9
+msgid "Male"
+msgstr ""
+
+#: src/user/enumerations.py:10
+msgid "Female"
+msgstr ""
+
+#: src/user/managers.py:15
+msgid "The Email must be set"
+msgstr ""
+
+#: src/user/managers.py:31
+msgid "Superuser must have is_staff=True."
+msgstr ""
+
+#: src/user/managers.py:33
+msgid "Superuser must have is_superuser=True."
+msgstr ""
+
+#: src/user/models.py:16
+msgid "email address"
+msgstr ""

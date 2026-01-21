@@ -1,0 +1,82 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% load i18n %}
+{% block body %}
+
+<form method="get" class="row g-3 mb-4">
+
+  <div class="col-md-2">
+    <select name="cinema" class="form-select">
+      <option value="">{% trans "Все кинотеатры" %}</option>
+      {% for cinema in cinemas %}
+        <option value="{{ cinema.id }}" {% if selected.cinema == cinema.id|stringformat:"s" %}selected{% endif %}>
+          {{ cinema.title }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-2">
+    <select name="hall" class="form-select">
+      <option value="">{% trans "Все залы" %}</option>
+      {% for hall in halls %}
+        <option value="{{ hall.id }}" {% if selected.hall == hall.id|stringformat:"s" %}selected{% endif %}>
+          Зал {{ hall.number }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-2">
+    <select name="movie" class="form-select">
+      <option value="">{% trans "Все фильмы" %}</option>
+      {% for movie in movies %}
+        <option value="{{ movie.id }}" {% if selected.movie == movie.id|stringformat:"s" %}selected{% endif %}>
+          {{ movie.title }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-2">
+    <input type="date" name="date" class="form-control"
+           value="{{ selected.date }}">
+  </div>
+
+  <div class="col-md-2">
+    <select name="movie_type" class="form-select">
+      <option value="">{% trans "Любой формат" %}</option>
+      <option value="2d" {% if selected.movie_type == "2d" %}selected{% endif %}>2D</option>
+      <option value="3d" {% if selected.movie_type == "3d" %}selected{% endif %}>3D</option>
+      <option value="imax" {% if selected.movie_type == "imax" %}selected{% endif %}>IMAX</option>
+    </select>
+  </div>
+
+  <div class="col-md-2">
+    <button class="btn btn-primary w-100">Filter</button>
+  </div>
+</form>
+{% if timetables %}
+  {% for t in timetables %}
+    <div class="card mb-2">
+      <div class="card-body d-flex justify-content-between">
+        <div>
+          <strong>{{ t.movie.title }}</strong><br>
+          {{ t.cinema.title }} {% trans "зал" %} {{ t.hall.number }}<br>
+          {{ t.date }} {{ t.time }}
+        </div>
+        <div class="text-end">
+          <span class="badge bg-success">{{ t.ticket_price }} ГРН</span><br>
+            {% if t.movie.is_imax %}<span class="badge bg-warning">IMAX</span>{% endif %}
+            {% if t.movie.is_3d %}<span class="badge bg-info">3D</span>{% endif %}
+            {% if t.movie.is_2d %}<span class="badge bg-secondary">2D</span>{% endif %}
+            <br><a href="{% url 'main:booking' t.id %}" class="button">{% trans "Забронировать" %}</a>
+
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>{% trans "Нет сессий." %}</p>
+{% endif %}
+{% endblock %}

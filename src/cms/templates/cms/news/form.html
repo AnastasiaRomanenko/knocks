@@ -1,0 +1,140 @@
+{% extends "adminlte/base.html" %}
+{% load static %}
+
+{% block body %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+<div class="container mt-4">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div style="display: inline-block; width: 100%;">
+            <div style="float: left;">
+                <h2>{% if form.instance.pk %}Edit News{% else %}Add News{% endif %}</h2>
+            </div>
+            <div style="float: right;">
+                {{ form.status }}
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <span>News Information</span>
+                <!-- Language Tabs -->
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-sm btn-light language-tab active" data-lang="ru">
+                        Русский
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-light language-tab" data-lang="ua">
+                        Українська
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="language-fields" data-lang="ru">
+                    {{ form.title_ru.label_tag }} {{ form.title_ru }}<br>
+                    {{ form.description_ru.label_tag }} {{ form.description_ru }}<br>
+                </div>
+                <div class="language-fields" data-lang="ua" style="display: none;">
+                    {{ form.title_uk.label_tag }} {{ form.title_uk }}<br>
+                    {{ form.description_uk.label_tag }} {{ form.description_uk }}<br>
+                </div>
+                    {{ form.main_picture.label_tag }} <br>{{ form.main_picture }}<br><br>
+                    {{ form.url.label_tag }} {{ form.url }}<br>
+                    {{ form.release_date.label_tag }} {{ form.release_date }}
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+                Gallery
+            </div>
+            <div class="card-body" id="gallery-formset">
+                <div class="position-relative m-2 text-center">
+                    <button onclick="addGalleryImage()" type="button" class="btn btn-sm btn-primary">+ Add Image</button>
+                </div>
+                {{ formset.management_form }}
+
+                <div class="empty-form-template" style="display: none;">
+                    <div class="position-relative m-2 text-center img-wrap"
+                         style="display: inline-block; width: 120px; height: 80px;">
+                        <svg class="svg-placeholder" width="120" height="80"
+                             style="position: absolute; top: 0; left: 0;">
+                            <rect width="120" height="80" x="0" y="0" rx="10" ry="10"
+                                fill="orange" fill-opacity="0.1"
+                                stroke="orange" stroke-width="4" stroke-dasharray="10,5"/>
+                            <text x="60" y="50" text-anchor="middle" fill="orange"
+                                  font-size="30" font-weight="bold">+</text>
+                        </svg>
+                        <img class="preview-image" src="#" alt="Preview"
+                            style="position: absolute; top: 0; left: 0; width: 120px; height: 80px;
+                                   object-fit: cover; border-radius: 8px; border: 1px solid #ccc; display: none;">
+                        <button type="button"
+                            class="btn btn-danger btn-sm delete-gallery-image-button position-absolute"
+                            style="top:-8px;right:-8px;border-radius:50%;padding:1px 8px;"> ×
+                        </button>
+                        <div style="display: none;">
+                            {{ formset.empty_form.image }}
+                        </div>
+                    </div>
+                </div>
+
+                {% for form in formset %}
+                {% if form.instance.image %}
+                <div class="position-relative m-2 text-center img-wrap"
+                     style="display: inline-block; width: 120px; height: 80px;">
+                    {{ form.id }}
+                    <div style="display: none">
+                        {{ form.DELETE }}
+                    </div>
+                    <img src="{{ form.instance.image.url }}" alt="Image"
+                         data-id="{{ form.instance.id }}"
+                         style="position: absolute; top: 0; left: 0; width: 120px; height: 80px;
+                                object-fit: cover; border-radius: 8px; border: 1px solid #ccc;">
+                    <button type="button"
+                        class="btn btn-danger btn-sm delete-gallery-image-button position-absolute"
+                        style="top:-8px;right:-8px;border-radius:50%;padding:1px 8px;"> ×
+                    </button>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">SEO Block</div>
+            <div class="card-body">
+                {{ form_seo.url.label_tag }}{{ form_seo.url }}<br>
+                {{ form_seo.title.label_tag }}{{ form_seo.title }}<br>
+                {{ form_seo.keywords.label_tag }}{{ form_seo.keywords }}<br>
+                {{ form_seo.description.label_tag }}{{ form_seo.description }}<br>
+            </div>
+        </div>
+
+        <div class="text-end">
+            <button type="submit" class="btn btn-success">
+                {% if form.instance.pk %}Save{% else %}Create{% endif %}
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+.language-tab.active {
+    background-color: #fff !important;
+    color: #007bff !important;
+    font-weight: bold;
+}
+
+.language-fields {
+    transition: opacity 0.3s ease;
+}
+
+.btn-group .btn {
+    border: 1px solid rgba(255,255,255,0.5);
+}
+</style>
+
+<script src="{% static 'js/language.js' %}"></script>
+<script src="{% static 'js/script.js' %}"></script>
+
+{% endblock %}

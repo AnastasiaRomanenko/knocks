@@ -1,0 +1,65 @@
+{% extends "adminlte/base.html" %}
+{% load static %}
+
+{% block body %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+<div class="container mt-4">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div style="display: inline-block; width: 100%;">
+            <div style="float: left;">
+                <h2>Edit Main Page</h2>
+            </div>
+            <div style="float: right;">
+                {{ form.status }}
+            </div>
+        </div>
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <span>Main Page Information</span>
+                <!-- Language Tabs -->
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-sm btn-light language-tab active" data-lang="ru">
+                        Русский
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-light language-tab" data-lang="ua">
+                        Українська
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                {{ form.phone_number1.label_tag }}{{ form.phone_number1 }} <br>
+                {{ form.phone_number2.label_tag }} {{ form.phone_number2 }} <br>
+                <div class="language-fields" data-lang="ru">
+                    {{ form.seo_text_ru.label_tag }} {{ form.seo_text_ru }}<br>
+                </div>
+                <div class="language-fields" data-lang="ua" style="display: none;">
+                    {{ form.seo_text_uk.label_tag }} {{ form.seo_text_uk }}<br>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">SEO Block</div>
+            <div class="card-body">
+                {{ form_seo.url.label_tag }}{{ form_seo.url }}<br>
+                {{ form_seo.title.label_tag }}{{ form_seo.title }}<br>
+                {{ form_seo.keywords.label_tag }}{{ form_seo.keywords }}<br>
+                {{ form_seo.description.label_tag }}{{ form_seo.description }}<br>
+            </div>
+        </div>
+
+
+        <div class="text-end">
+            <button type="submit" class="btn btn-success">
+                Save
+            </button>
+        </div>
+    </form>
+</div>
+
+<script src="{% static 'js/language.js' %}"></script>
+
+{% endblock %}

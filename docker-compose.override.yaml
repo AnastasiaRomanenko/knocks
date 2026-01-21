@@ -1,0 +1,32 @@
+services:
+  postgres_db:
+    env_file:
+      - local.env
+  nginx:
+    build:
+      context: ./deploy/nginx
+      dockerfile: local.Dockerfile
+    container_name: kinocms_nginx_local
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    volumes:
+      - static_volume:/usr/src/app/static
+      - media_volume:/usr/src/app/media
+    networks:
+      - kinocms_network
+    restart: unless-stopped
+
+  backend:
+    env_file:
+      - local.env
+    command: make run-local
+
+  celery_worker:
+    env_file:
+      - local.env
+
+  celery_beat:
+    env_file:
+      - local.env

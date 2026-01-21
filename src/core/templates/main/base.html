@@ -1,0 +1,180 @@
+{% load static %}
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .dropbtn {
+            background-color: #3498DB;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+        .dropbtn:hover, .dropbtn:focus {
+            background-color: #2980B9;
+        }
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f1f1f1;
+            min-width: 160px;
+            overflow: auto;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        .dropdown-content a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+        .dropdown a:hover {background-color: #ddd;}
+        .show {display: block;}
+
+        /* Language switcher styles */
+        .language-switcher {
+            display: flex;
+            gap: 5px;
+        }
+        .language-switcher .lang-btn {
+            padding: 5px 10px;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #495057;
+            background-color: #fff;
+            transition: all 0.3s;
+        }
+        .language-switcher .lang-btn:hover {
+            background-color: #e9ecef;
+        }
+        .language-switcher .lang-btn.active {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+    </style>
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'main:main_page' %}">KinoCMS</a>
+            <a class="navbar-brand" href="{% url 'main:poster' %}">{% trans "Афиша" %}</a>
+            <a class="navbar-brand" href="{% url 'main:timetable' %}">{% trans "Расписание" %}</a>
+            <a class="navbar-brand" href="{% url 'main:soon' %}">{% trans "Скоро" %}</a>
+            <a class="navbar-brand" href="{% url 'main:cinemas' %}">{% trans "Кинотеатры" %}</a>
+            <a class="navbar-brand" href="{% url 'main:news' %}">{% trans "Новости" %}</a>
+            <a class="navbar-brand" href="{% url 'main:promotions' %}">{% trans "Акции" %}</a>
+
+            <div class="dropdown">
+                <button onclick="myFunction()" class="dropbtn navbar-brand">{% trans "Страницы" %}</button>
+                <div id="myDropdown" class="dropdown-content">
+                    <a href="{% url 'main:about_cinema' %}">{% trans "Про кинотеатр" %}</a>
+                    <a href="{% url 'main:cafe' %}">{% trans "Кафе-бар" %}</a>
+                    <a href="{% url 'main:vip_hall' %}">{% trans "Vip-зал" %}</a>
+                    <a href="{% url 'main:child_room' %}">{% trans "Детская комнате" %}</a>
+                    <a href="{% url 'main:ads' %}">{% trans "Реклама" %}</a>
+                    <a href="{% url 'main:contacts' %}">{% trans "Конкакты" %}</a>
+                </div>
+            </div>
+
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <!-- Language Switcher -->
+                <div class="language-switcher">
+                    {% get_current_language as LANGUAGE_CODE %}
+                    {% get_available_languages as LANGUAGES %}
+                    {% get_language_info_list for LANGUAGES as languages %}
+
+                    {% for language in languages %}
+                        <a href="/{{ language.code }}{{ request.path|slice:'3:' }}"
+                           class="lang-btn {% if language.code == LANGUAGE_CODE %}active{% endif %}">
+                            {{ language.code|upper }}
+                        </a>
+                    {% endfor %}
+                </div>
+
+                <!-- Phone numbers -->
+                <div style="display: flex; flex-direction: column; font-size: 0.9rem;">
+                    <span>{{ main_page.phone_number1 }}</span>
+                    <span>{{ main_page.phone_number2 }}</span>
+                </div>
+
+                <!-- User menu -->
+                {% if user.is_authenticated %}
+                <div style="display: flex; flex-direction: column; gap: 5px;">
+                    <span class="me-3">{% trans "Здравствуйте" %}, {{ user.first_name|default:"незнакомец" }}</span>
+                    <a href="{% url 'authentication:logout' %}" class="btn btn-outline-danger btn-sm">
+                        {% trans "Выйти с аккаунта" %}
+                    </a>
+                    <a href="{% url 'user:account' user.id %}" class="btn btn-outline-primary btn-sm">
+                        {% trans "Мой аккаунт" %}
+                    </a>
+                    {% if user.is_staff %}
+                    <a href="{% url 'cms:statistics' %}" class="btn btn-outline-success btn-sm">
+                        {% trans "Админ панель" %}
+                    </a>
+                    {% endif %}
+                </div>
+                {% else %}
+                <div style="display: flex; flex-direction: column; gap: 5px;">
+                    <a href="{% url 'authentication:login' %}" class="btn btn-outline-primary btn-sm">
+                        {% trans "Войти в аккаунт" %}
+                    </a>
+                    <a href="{% url 'authentication:register' %}" class="btn btn-primary btn-sm">
+                        {% trans "Создать аккаунт" %}
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-5 flex-grow-1">
+        {% block body %}
+        <!-- Page-specific content goes here -->
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 mt-auto border-top bg-white">
+        <p class="mb-0">&copy; 2025 KinoCMS. {% trans "All rights reserved." %}</p>
+    </footer>
+
+<script>
+function myFunction() {
+  document.getElementById("myDropdown").classList.toggle("show");
+}
+
+window.onclick = function(event) {
+  if (!event.target.matches('.dropbtn')) {
+    var dropdowns = document.getElementsByClassName("dropdown-content");
+    var i;
+    for (i = 0; i < dropdowns.length; i++) {
+      var openDropdown = dropdowns[i];
+      if (openDropdown.classList.contains('show')) {
+        openDropdown.classList.remove('show');
+      }
+    }
+  }
+}
+</script>
+</body>
+</html>

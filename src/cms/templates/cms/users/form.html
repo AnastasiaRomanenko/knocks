@@ -1,0 +1,44 @@
+{% extends "adminlte/base.html" %}
+{% load static %}
+
+{% block body %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+<div class="container mt-4">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div style="display: inline-block; width: 100%;">
+            <div style="float: left;">
+                <h2>Edit User</h2>
+            </div>
+        </div>
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">User Information</div>
+            <div class="card-body">
+                {{ form.first_name.label_tag }}{{ form.first_name }}<br>
+                {{ form.last_name.label_tag }}{{ form.last_name }}<br>
+                {{ form.nickname.label_tag }}{{ form.nickname }}<br>
+                {{ form.email.label_tag }}{{ form.email }}<br>
+                {{ form.address.label_tag }}{{ form.address }}<br>
+                {{ form.card_number.label_tag }}{{ form.card_number }}<br>
+                {{ form.language.label_tag }}{{ form.language }}<br>
+                {{ form.sex.label_tag }}{{ form.sex }}<br>
+                {{ form.phone_number.label_tag }}{{ form.phone_number }}<br>
+                {{ form.date_of_birth.label_tag }}{{ form.date_of_birth }}<br>
+                {{ form.city.label_tag }}{{ form.city }}<br>
+                {{ form.password.label_tag }}{{ form.password }}<br>
+                {{ form.repeat_password.label_tag }}{{ form.repeat_password }}<br>
+            </div>
+        </div>
+
+        <div class="text-end">
+            <button type="submit" class="btn btn-success">
+                Save
+            </button>
+        </div>
+    </form>
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+{% endblock %}

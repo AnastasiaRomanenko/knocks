@@ -1,0 +1,33 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% load embed_video_tags %}
+{% load i18n %}
+{% block body %}
+
+
+<div class="container mt-4">
+    <div style="display: grid; align-items: center; text-align: center;">
+    <h2 class="mt-4 mb-3 text-success">{{ movie.title }}</h2>
+        <div style="display: flex; gap: 25px; padding: 25px;">
+        {% for date in schedule %}
+            <div class="card text-center" style="width: 8rem;">
+                <h5 class="card-title">{{ date }}</h5>
+                <a href="{% url 'main:timetable' %}?movie={{ movie.id }}&date={{ date|date:'Y-m-d' }}" class="btn btn-primary">{% trans "Сеансы" %}</a>
+            </div>
+        {% endfor %}
+        </div><br>
+        <div class="text-center">
+            {% if movie.main_picture %}
+            <img src="{{ movie.main_picture.url }}" class="card-img-top shadow-sm h-60 text-center border-primary" alt="{{ movie.title }}" style="height: 360px; width: 540px; border-radius: 7px; object-fit: cover;">
+            {% else %}
+            <img src="{% static 'img/no-image.png' %}" class="card-img-top" alt="No image" style="height: 180px; width: 270px; border-radius: 7px; object-fit: cover;">
+            {% endif %}
+            <p>{{ movie.description }}</p>
+            {% if movie.url_trailer %}
+            {% video movie.url_trailer 'small' %}
+
+    {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

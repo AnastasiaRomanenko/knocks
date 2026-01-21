@@ -1,0 +1,73 @@
+{% extends "adminlte/base.html" %}
+{% load static %}
+
+{% block body %}
+<div class="container mt-4">
+    <div style="display: inline-block; width: 100%;">
+        <div style="float: left;">
+            <h2 class="mb-3">All Users</h2>
+        </div>
+    </div>
+
+    {% if data %}
+    <table id="myTable" class="table table-bordered table-striped display">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Registration Date</th>
+                <th>Date of birth</th>
+                <th>Email</th>
+                <th>Phone number</th>
+                <th>Name</th>
+                <th>Nickname</th>
+                <th>City</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody id="content">
+            {% for user in data %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.date_joined }}</td>
+                <td>{{ user.date_of_birth|default:"—" }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.phone_number|default:"—" }}</td>
+                <td>{{ user.first_name|default:"—" }} {{ user.first_name|default:"—" }}</td>
+                <td>{{ user.nickname|default:"—" }}</td>
+                <td>{{ user.city|default:"—" }}</td>
+
+                <td><a href="{% url 'cms:update_user' user.id %}" class="btn"><i class="fa fa-pen"></i></a></td>
+                <td>
+                    <form method="POST" action="{% url 'cms:delete_user' user.id %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn"
+                                onclick="return confirm('Are you sure you want to delete this user?');">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No users yet.</p>
+    {% endif %}
+</div>
+
+<script>
+jQuery(function () {
+    jQuery('#myTable').DataTable({
+        order: [[1, 'desc']],
+        pageLength: 1,
+        lengthChange: false,
+        searching: true,
+        paging: true,
+        info: false,
+        autoWidth: false
+    });
+});
+</script>
+
+{% endblock %}

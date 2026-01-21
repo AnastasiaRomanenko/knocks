@@ -1,0 +1,93 @@
+{% extends "adminlte/base.html" %}
+{% load static %}
+
+{% block body %}
+<form method="POST" action="{% url 'cms:email' %}" id="selectedUsersForm">
+    {% csrf_token %}
+    <div class="container mt-4">
+        <div style="display: inline-block; width: 100%;">
+            <div style="float: left;">
+                <h2 class="mb-3">All Users</h2>
+            </div>
+        </div>
+
+        {% if data %}
+        <table id="myTable" class="table table-bordered table-striped display">
+            <thead>
+                <tr>
+                    <th>Select</th>
+                    <th>ID</th>
+                    <th>Registration Date</th>
+                    <th>Date of birth</th>
+                    <th>Email</th>
+                    <th>Phone number</th>
+                    <th>Name</th>
+                    <th>Nickname</th>
+                    <th>City</th>
+                </tr>
+            </thead>
+            <tbody id="content">
+                {% for user in data %}
+                <tr>
+                    <td>
+                        <input type="checkbox" name="selected_users" value="{{ user.id }}" id="user_{{ user.id }}">
+                    </td>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.date_joined }}</td>
+                    <td>{{ user.date_of_birth|default:"—" }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.phone_number|default:"—" }}</td>
+                    <td>{{ user.name|default:"—" }}</td>
+                    <td>{{ user.nickname|default:"—" }}</td>
+                    <td>{{ user.city|default:"—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No users yet.</p>
+        {% endif %}
+        <button type="submit" class="btn btn-primary mt-3">
+            Return
+        </button>
+    </div>
+</form>
+
+<script>
+    var selectedUsers = [];
+    jQuery(function () {
+        jQuery('#myTable').DataTable({
+            order: [[1, 'desc']],
+            pageLength: 1,
+            lengthChange: false,
+            searching: true,
+            paging: true,
+            info: false,
+            autoWidth: false
+        });
+    });
+    jQuery('#myTable').on('change', 'input[name="selected_users"]', function() {
+        var id = this.value;
+        if(this.checked) {
+            if(!selectedUsers.includes(id)) selectedUsers.push(id);
+        } else {
+            selectedUsers = selectedUsers.filter(x => x != id);
+        }
+    });
+
+    // On form submit, add hidden inputs for all selected IDs
+    jQuery('#selectedUsersForm').on('submit', function() {
+        selectedUsers.forEach(function(id) {
+            jQuery('<input>').attr({
+                type: 'hidden',
+                name: 'selected_users',
+                value: id
+            }).appendTo('#selectedUsersForm');
+        });
+    });
+    selectedUsers.forEach(function(id){
+        jQuery('input[name="selected_users"][value="'+id+'"]').prop('checked', true);
+    });
+</script>
+
+{% endblock %}

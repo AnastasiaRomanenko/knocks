@@ -1,0 +1,21 @@
+services:
+  postgres_db:
+    env_file:
+      - dev.env
+
+  redis:
+    env_file:
+      - dev.env
+
+  backend:
+    env_file:
+      - dev.env
+    command: make run-dev
+
+  celery_worker:
+    env_file:
+      - dev.env
+
+  celery_beat:
+    env_file:
+      - dev.env

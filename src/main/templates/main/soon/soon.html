@@ -1,0 +1,45 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% load i18n %}
+<style>
+    .banner-wrapper {
+    min-height: 260px;
+}
+
+.carousel-item {
+    transition: transform 0.6s ease-in-out;
+}
+</style>
+{% block body %}
+
+<div class="container mt-4">
+    <div style="display: grid; align-items: center; text-align: center;">
+        <h2 class="mt-4 mb-3 text-primary">{% trans "Скоро в прокате" %}</h2>
+    </div>
+
+    {% if future_movies %}
+    <div class="row">
+        {% for movie in future_movies %}
+        <div class="col-md-5 mb-5">
+            <div class="card shadow-sm h-60 text-center border-primary" style="border-radius: 7px; width: 270px;">
+                {% if movie.main_picture %}
+                <img src="{{ movie.main_picture.url }}" class="card-img-top" alt="{{ movie.title }}" style="height: 180px; width: 270px; border-radius: 7px; object-fit: cover;">
+                {% else %}
+                <img src="{% static 'img/no-image.png' %}" class="card-img-top" alt="No image" style="height: 180px; width: 270px; border-radius: 7px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-text mb-3">{{ movie.title }}</h5>
+                    <div>
+                        <a href="{% url 'main:movie_card' movie.id %}" class="btn btn-primary btn-sm" >{% trans "Подробнее" %}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>{% trans "Нет ближайших фильмов." %}</p>
+    {% endif %}
+</div>
+
+{% endblock %}

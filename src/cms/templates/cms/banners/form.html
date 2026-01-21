@@ -1,0 +1,208 @@
+{% extends "adminlte/base.html" %}
+{% load static %}
+
+{% block body %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+<div class="container mt-4">
+    <h2 class="mb-3">Edit Banners</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- TOP BANNER -->
+        <div class="card mb-4">
+            <div style="display: flex; align-items: center;" class="card-header bg-warning text-dark">
+                <span>На главной верх</span>
+                <!-- Language Tabs -->
+                <div style="margin-left: auto;">
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-sm btn-light language-tab active" data-lang="ru">
+                            Русский
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-light language-tab" data-lang="ua">
+                            Українська
+                        </button>
+                    </div>
+                    {{ top_form.is_active }}
+                </div>
+            </div>
+
+            <div class="card-body" id="top-content-formset">
+                <div class="position-relative m-2 text-center">
+                    <button id="add-top-content" class="btn btn-sm btn-primary">+ Add Top Banner</button>
+                </div>
+
+                <div id="top-banner-content" class="d-flex flex-wrap">
+                    {{ top_formset.management_form }}
+
+                    <div class="top-empty-form-template" style="display: none;">
+                        <div class="position-relative m-2 text-center content-wrap"
+                             style="display: block; width: 120px; height: 150px;">
+
+                            <div class="position-relative" style="width:120px;height:80px;cursor:pointer;">
+                                <svg class="svg-placeholder" width="120" height="80"
+                                     style="position: absolute; top: 0; left: 0;">
+                                    <rect width="120" height="80"
+                                        x="0" y="0"
+                                        rx="10" ry="10"
+                                        fill="orange" fill-opacity="0.1"
+                                        stroke="orange" stroke-width="4" stroke-dasharray="10,5"/>
+                                    <text x="60" y="50" text-anchor="middle" fill="orange"
+                                          font-size="30" font-weight="bold">+</text>
+                                </svg>
+                                <img class="preview-image" src="#" alt="Preview"
+                                    style="position: absolute; top: 0; left: 0; width: 120px; height: 80px;
+                                           object-fit: cover; border-radius: 8px; border: 1px solid #ccc; display: none;">
+
+                                <button type="button"
+                                    class="btn btn-danger btn-sm delete-content-button position-absolute"
+                                    style="top:-8px;right:-8px;border-radius:50%;padding:1px 8px;"> ×
+                                </button>
+
+                                <div style="display: none;">
+                                    {{ top_formset.empty_form.image }}
+                                </div>
+                            </div>
+                            {{ top_formset.empty_form.url }}
+                            <div class="language-fields" data-lang="ru">
+                                {{ top_formset.empty_form.text_ru }}
+                            </div>
+                            <div class="language-fields" data-lang="ua" style="display: none;">
+                                {{ top_formset.empty_form.text_uk }}
+                            </div>
+                        </div>
+                    </div>
+
+                    {% for form in top_formset %}
+                    {% if form.instance.image %}
+                    <div class="position-relative m-2 text-center content-wrap"
+                         style="display: inline-block; width: 120px; height: 150px;">
+                        {{ form.id }}
+                        <div style="display: none;">
+                            {{ form.DELETE }}
+                        </div>
+                        {{ form.image }}
+                        {{ form.url }}
+                        <div class="language-fields" data-lang="ru">
+                            {{ form.text_ru }}
+                        </div>
+                        <div class="language-fields" data-lang="ua" style="display: none;">
+                            {{ form.text_uk }}
+                        </div>
+
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                {{ top_form.speed.label_tag }}{{ top_form.speed }}
+            </div>
+        </div>
+
+
+        <!-- BACKGROUND BANNER -->
+        <div class="card mb-4" id="background-banner">
+    <div class="card-header bg-warning text-dark">
+        Сквозной банер на заднем фоне
+    </div>
+    <div class="card-body">
+        <!-- Radio buttons for display type -->
+        <div class="position-relative m-2 text-center">
+            {{ bg_form.display_type.label_tag }}
+            <div style="display: flex; align-items: center;">
+                <div style="margin: auto;" id="display-type-radios">
+                    {{ bg_form.display_type }}
+                </div>
+            </div>
+        </div><br><br><br>
+
+        <!-- Image section - shown when 'image' is selected -->
+        <div id="bg-image-section" style="display: none;">
+            {{ bg_form.image.label_tag }}<br>
+            {{ bg_form.image }}
+        </div>
+
+        <!-- Color section - shown when 'color' is selected -->
+        <div id="bg-color-section" style="display: none;">
+            {{ bg_form.color.label_tag }}<br>
+            {{ bg_form.color }}
+        </div>
+    </div>
+</div>
+
+         <!-- NEWS/PROMOTIONS BANNER -->
+        <div class="card mb-4" id="news-content-formset">
+            <div style="display: flex; align-items: center;" class="card-header bg-warning text-dark">
+                <div style="margin-right: auto;">
+                    На главной Новости Акции
+                </div>
+                <div style="margin-left: auto;">
+                    {{ news_form.is_active }}
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="position-relative m-2 text-center">
+                    <button id="add-news-content" class="btn btn-sm btn-primary">+ Add News Banner</button>
+                </div>
+
+                <div id="news-banner-content" class="d-flex flex-wrap">
+                    {{ news_formset.management_form }}
+
+                    <div class="news-empty-form-template" style="display: none;">
+                        <div class="position-relative m-2 text-center content-wrap"
+                             style="display: inline-block; width: 120px; height: 120px;">
+                            <div class="position-relative" style="width:120px;height:80px;cursor:pointer;">
+
+                                <svg class="svg-placeholder" width="120" height="80"
+                                     style="position: absolute; top: 0; left: 0;">
+                                    <rect width="120" height="80"
+                                        x="0" y="0"
+                                        rx="10" ry="10"
+                                        fill="orange" fill-opacity="0.1"
+                                        stroke="orange" stroke-width="4" stroke-dasharray="10,5"/>
+                                    <text x="60" y="50" text-anchor="middle" fill="orange"
+                                          font-size="30" font-weight="bold">+</text>
+                                </svg>
+
+                                <img class="preview-image" src="#" alt="Preview"
+                                    style="position: absolute; top: 0; left: 0; width: 120px; height: 80px;
+                                           object-fit: cover; border-radius: 8px; border: 1px solid #ccc; display: none;">
+
+                                <button type="button"
+                                    class="btn btn-danger btn-sm delete-content-button position-absolute"
+                                    style="top:-8px;right:-8px;border-radius:50%;padding:1px 8px;"> ×
+                                </button>
+
+                                <div style="display: none;">
+                                    {{ news_formset.empty_form.image }}
+                                </div>
+                            </div>
+                            {{ news_formset.empty_form.url }}
+                        </div>
+                    </div>
+                    {% for form in news_formset %}
+                    <div class="content-wrap m-2" style="width: 120px; height: 120px">
+                        {{ form.id }}
+                        <div style="display: none;">
+                            {{ form.DELETE }}
+                        </div>
+
+                        {{ form.image }}
+                        {{ form.url }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {{ news_form.speed.label_tag }}{{ news_form.speed }}
+            </div>
+        </div>
+        <div style="display: inline-block; width: 100%;">
+            <div style="float: left;">
+                <button type="submit" class="btn btn-success">Save</button>
+            </div>
+        </div>
+    </form>
+</div>
+<script src="{% static 'js/language.js' %}"></script>
+<script src="{% static 'js/banners.js' %}"></script>
+{% endblock %}

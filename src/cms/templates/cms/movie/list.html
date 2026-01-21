@@ -1,0 +1,85 @@
+{% extends "adminlte/base.html" %}
+{% load static %}
+
+{% block body %}
+
+<div class="container mt-4">
+    <div style="display: inline-block; width: 100%;">
+        <div style="float: left;">
+            <h2 class="mb-3">All Movies</h2>
+        </div>
+        <div style="float: right;">
+            <a href="{% url 'cms:create_movie' %}" class="btn btn-success">+ Add Movie</a>
+        </div>
+    </div>
+
+    {% if current_movies %}
+    <div style="display: grid; align-items: center; text-align: center;">
+        <h4 class="mt-4 mb-3 text-success">Current Movies</h4>
+    </div>
+    <div class="row">
+        {% for movie in current_movies %}
+        <div class="col-md-5 mb-5">
+            <div class="card shadow-sm h-60 text-center border-primary" style="border-radius: 7px; width: 270px;">
+                {% if movie.main_picture %}
+                <img src="{{ movie.main_picture.url }}" class="card-img-top" alt="{{ movie.title }}" style="height: 180px; width: 270px; border-radius: 7px; object-fit: fill;">
+                {% else %}
+                <img src="{% static 'img/no-image.png' %}" class="card-img-top" alt="No image" style="height: 180px; width: 270px; border-radius: 7px; object-fit: fill;">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-text mb-3">{{ movie.title }}</h5>
+                    <div>
+                        <a href="{% url 'cms:update_movie' movie.id %}" class="btn"><i class="fa fa-pen"></i></a>
+                        <form method="POST" action="{% url 'cms:delete_movie' movie.id %}" style="display: inline;">
+                        {% csrf_token %}
+                            <button type="submit" class="btn"
+                                    onclick="return confirm('Are you sure you want to delete this movie?');">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No current movies found.</p>
+    {% endif %}
+
+
+    {% if future_movies %}
+    <div style="display: grid; align-items: center; text-align: center;">
+        <h4 class="mt-5 mb-3 text-primary">Upcoming Movies</h4>
+    </div>
+    <div class="row">
+        {% for movie in future_movies %}
+        <div class="col-md-5 mb-5">
+            <div class="card shadow-sm h-60 text-center border-primary" style="border-radius: 7px; width: 270px;">
+                {% if movie.main_picture %}
+                <img src="{{ movie.main_picture.url }}" class="card-img-top" alt="{{ movie.title }}" style="height: 180px; width: 270px; border-radius: 7px; object-fit: cover;">
+                {% else %}
+                <img src="{% static 'img/no-image.png' %}" class="card-img-top" alt="No image" style="height: 180px; width: 270px; border-radius: 7px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-text mb-3">{{ movie.title }}</h5>
+                    <div>
+                        <a href="{% url 'cms:update_movie' movie.id %}" class="btn"><i class="fa fa-pen"></i></a>
+                        <form method="POST" action="{% url 'cms:delete_movie' movie.id %}" style="display: inline;">
+                        {% csrf_token %}
+                            <button type="submit" class="btn"
+                                    onclick="return confirm('Are you sure you want to delete this movie?');">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No upcoming movies found.</p>
+    {% endif %}
+</div>
+{% endblock %}

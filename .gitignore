@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# env
+.env.*
+**/.env
+local.env
+
+# static/media (если не надо хранить)
+static/
+gallery/
+
+# redis dump
+*.rdb
+
+**/migrations/

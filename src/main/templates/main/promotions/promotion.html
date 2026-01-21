@@ -1,0 +1,81 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% load embed_video_tags %}
+{% load i18n %}
+{% block body %}
+
+<div class="container mt-4">
+    <div style="display: grid; align-items: center; text-align: center;">
+        <div class="text-center">
+        {% if promotion.main_picture %}
+            <img src="{{ promotion.main_picture.url }}" class="card-img-top shadow-sm h-60 text-center border-primary" alt="{{ promotion.title }}" style="height: 360px; width: 540px; border-radius: 7px; object-fit: cover;">
+        {% endif %}
+        <h2 class="mt-4 mb-3 text-success">{{ promotion.title }}</h2>
+            <p>{{ promotion.description }}</p>
+            {% if content_first %}
+            <div id="mainCarousel"
+                 class="carousel slide mb-4"
+                 data-bs-ride="carousel"
+                 data-bs-interval="5000">
+
+                <!-- Indicators -->
+                <div class="carousel-indicators">
+                    <button type="button"
+                            data-bs-target="#mainCarousel"
+                            data-bs-slide-to="0"
+                            class="active"></button>
+                    {% for item in content_rest %}
+                    <button type="button"
+                            data-bs-target="#mainCarousel"
+                            data-bs-slide-to="{{ forloop.counter }}"></button>
+                    {% endfor %}
+                </div>
+
+                <!-- Slides -->
+                <div class="carousel-inner" style="border-radius: 7px;">
+
+                    <!-- First slide -->
+                    <div class="carousel-item active">
+                        <img src="{{ content_first.image.url }}"
+                             class="d-block w-100"
+                             style="height: 500px; object-fit: cover;"
+                             alt="">
+                        <div class="carousel-caption d-none d-md-block">
+                            <p>{{ content_first.text }}</p>
+                        </div>
+                    </div>
+
+                    {% for item in content_rest %}
+                    <div class="carousel-item">
+                        <img src="{{ item.image.url }}"
+                             class="d-block w-100"
+                             style="height: 500px; object-fit: cover;"
+                             alt="">
+                        <div class="carousel-caption d-none d-md-block">
+                            <p>{{ item.text }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Controls -->
+                <button class="carousel-control-prev"
+                        type="button"
+                        data-bs-target="#mainCarousel"
+                        data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+
+                <button class="carousel-control-next"
+                        type="button"
+                        data-bs-target="#mainCarousel"
+                        data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

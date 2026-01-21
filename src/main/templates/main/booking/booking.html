@@ -1,0 +1,381 @@
+{% extends "main/base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">{% trans "Выберите места" %}</h4>
+                    <small>{{ timetable.movie.title }} - {{ timetable.cinema.title }} {% trans "Зал" %} {{ timetable.hall.number }}</small>
+                    <br>
+                    <small>{{ timetable.date }} в {{ timetable.time }}</small>
+                </div>
+                <div class="card-body">
+                    <div class="screen-container mb-4">
+                        <div class="screen">{% trans "Экран" %}</div>
+                    </div>
+
+                    <div class="seat-grid" id="seat-grid">
+                        {% for row_num in "12345678" %}
+                        <div class="seat-row">
+                            <span class="row-label">{{ forloop.counter }}</span>
+                            {% for col_num in "12345678" %}
+                            <div class="seat free"
+                                 data-row="{{ forloop.parentloop.counter }}"
+                                 data-column="{{ forloop.counter }}">
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="legend mt-4">
+                        <span><span class="free legend-seat"></span> {% trans "Свободно" %}</span>
+                        <span><span class="selected legend-seat"></span> {% trans "Выбрано" %}</span>
+                        <span><span class="taken legend-seat"></span> {% trans "Занято" %}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card sticky-top" style="top: 20px;">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">{% trans "Билеты" %}</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div id="selected-seats-list" class="mt-2">
+                            <p class="text-muted">{% trans "Не выбрано" %}</p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span>{% trans "Количество билетов:" %}</span>
+                            <strong id="seat-count">0</strong>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>{% trans "Цена за покупку билета:" %}</span>
+                            <strong>{{ timetable.ticket_price }} UAH</strong>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>{% trans "Цена за бронирование билета:" %}</span>
+                            <strong>{{ booking_price }} UAH</strong>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span>{% trans "Всего (Бронирование):" %}</span>
+                            <strong id="total-book-price">0 UAH</strong>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <strong>{% trans "ИЛИ" %}</strong>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>{% trans "Всего (Покупка):" %}</span>
+                            <strong id="total-buy-price">0 UAH</strong>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <button class="btn btn-warning btn-block mb-2" id="book-btn" disabled>
+                        {% trans "Забронировать билеты (3 ГРН каждый)" %}
+                    </button>
+                    <button class="btn btn-success btn-block" id="buy-btn" disabled>
+                        {% trans "Купить билеты" %} ({{ timetable.ticket_price }} {% trans "ГРН каждый" %})
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.screen-container {
+    text-align: center;
+}
+
+.screen {
+    background: linear-gradient(to bottom, #666, #333);
+    color: white;
+    padding: 10px;
+    margin: 0 auto 30px;
+    width: 80%;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+.seat-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 auto;
+    width: fit-content;
+}
+
+.seat-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.row-label {
+    width: 25px;
+    text-align: center;
+    font-weight: bold;
+    color: #666;
+}
+
+.seat {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.seat.free {
+    background-color: #28a745;
+}
+
+.seat.selected {
+    background-color: #ffc107;
+}
+
+.seat.taken {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.legend {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-seat {
+    width: 25px;
+    height: 25px;
+    display: inline-block;
+    border-radius: 8px;
+}
+
+.legend-seat.free {
+    background-color: #28a745;
+}
+
+.legend-seat.selected {
+    background-color: #ffc107;
+}
+
+.legend-seat.taken {
+    background-color: #6c757d;
+}
+
+#selected-seats-list {
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.seat-badge {
+    display: inline-block;
+    background: #007bff;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin: 2px;
+    font-size: 0.85rem;
+}
+</style>
+
+<script>
+const timetableId = {{ timetable.id }};
+const ticketPrice = {{ timetable.ticket_price }};
+const bookingPrice = {{ booking_price }};
+let selectedSeats = [];
+let updateInterval = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize seat status
+    updateSeatsStatus();
+
+    // Start auto-update every 2 seconds
+    updateInterval = setInterval(updateSeatsStatus, 2000);
+
+    // Handle seat click
+    document.querySelectorAll('.seat').forEach(seat => {
+        seat.addEventListener('click', function() {
+            if (this.classList.contains('taken')) {
+                return; // Can't select taken seats
+            }
+
+            const row = parseInt(this.dataset.row);
+            const column = parseInt(this.dataset.column);
+
+            if (this.classList.contains('selected')) {
+                // Deselect
+                this.classList.remove('selected');
+                this.classList.add('free');
+                selectedSeats = selectedSeats.filter(s => !(s.row === row && s.column === column));
+            } else {
+                // Select
+                this.classList.remove('free');
+                this.classList.add('selected');
+                selectedSeats.push({row, column});
+            }
+
+            updateSummary();
+        });
+    });
+
+    // Book button
+    document.getElementById('book-btn').addEventListener('click', function() {
+        if (selectedSeats.length === 0) return;
+
+        if (!confirm(`Buy ${selectedSeats.length} ticket(s) for ${selectedSeats.length * bookingPrice} UAH?`)) {
+            return;
+        }
+
+        createBooking('book');
+    });
+
+    // Buy button
+    document.getElementById('buy-btn').addEventListener('click', function() {
+        if (selectedSeats.length === 0) return;
+
+        if (!confirm(`Buy ${selectedSeats.length} ticket(s) for ${selectedSeats.length * ticketPrice} UAH?`)) {
+            return;
+        }
+
+        createBooking('buy');
+    });
+});
+
+function updateSeatsStatus() {
+    fetch(`seats-status/`)
+        .then(response => response.json())
+        .then(data => {
+            // Reset all seats to free (except selected)
+            document.querySelectorAll('.seat').forEach(seat => {
+                const row = parseInt(seat.dataset.row);
+                const column = parseInt(seat.dataset.column);
+
+                // Check if this seat is in selectedSeats
+                const isSelected = selectedSeats.some(s => s.row === row && s.column === column);
+
+                if (!isSelected) {
+                    seat.classList.remove('taken', 'selected');
+                    seat.classList.add('free');
+                }
+            });
+
+            // Mark taken seats
+            data.taken_seats.forEach(takenSeat => {
+                const seat = document.querySelector(
+                    `.seat[data-row="${takenSeat.row}"][data-column="${takenSeat.column}"]`
+                );
+                if (seat) {
+                    seat.classList.remove('free', 'selected');
+                    seat.classList.add('taken');
+
+                    // Remove from selectedSeats if it was selected
+                    selectedSeats = selectedSeats.filter(s =>
+                        !(s.row === takenSeat.row && s.column === takenSeat.column)
+                    );
+                }
+            });
+
+            updateSummary();
+        })
+        .catch(error => console.error('Error updating seats:', error));
+}
+
+function updateSummary() {
+    const count = selectedSeats.length;
+    const totalBook = count * bookingPrice;
+    const totalBuy = count * ticketPrice;
+
+    // Update counts
+    document.getElementById('seat-count').textContent = count;
+    document.getElementById('total-book-price').textContent = totalBook + ' ГРН';
+    document.getElementById('total-buy-price').textContent = totalBuy + ' ГРН';
+
+    // Update selected seats list
+    const listContainer = document.getElementById('selected-seats-list');
+    if (count === 0) {
+        listContainer.innerHTML = '<p class="text-muted">{% trans "Не выбрано" %}</p>';
+    } else {
+        listContainer.innerHTML = selectedSeats
+            .map(s => `<span class="seat-badge">Ряд ${s.row}, {% trans "место" %} ${s.column}</span>`)
+            .join('');
+    }
+
+    // Enable/disable buttons
+    document.getElementById('book-btn').disabled = (count === 0);
+    document.getElementById('buy-btn').disabled = (count === 0);
+}
+
+function createBooking(action) {
+    const btn = action === 'book' ? document.getElementById('book-btn') : document.getElementById('buy-btn');
+    btn.disabled = true;
+    btn.textContent = '{% trans "Обработка..." %}';
+
+    fetch(`create/`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: JSON.stringify({
+            seats: selectedSeats,
+            action: action
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert(data.message + `\n{% trans "Всего:" %} ${data.total_price} ГРН`);
+            selectedSeats = [];
+            updateSeatsStatus();
+            updateSummary();
+        } else {
+            alert('Error: ' + data.error);
+        }
+    })
+    .catch(error => {
+        alert('Error creating booking: ' + error);
+    })
+    .finally(() => {
+        btn.disabled = false;
+        btn.textContent = action === 'book' ? '{% trans "Забронировать билеты (3 ГРН каждый)" %}' : `{% trans "Купить билеты" %} (${ticketPrice} {% trans "грн каждый)" %}`;
+    });
+}
+
+// Stop updates when page is hidden
+document.addEventListener('visibilitychange', function() {
+    if (document.hidden) {
+        if (updateInterval) clearInterval(updateInterval);
+    } else {
+        updateInterval = setInterval(updateSeatsStatus, 2000);
+    }
+});
+</script>
+
+{% endblock %}

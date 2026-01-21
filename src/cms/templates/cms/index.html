@@ -1,0 +1,123 @@
+{% extends "adminlte/base.html" %}
+{% load static %}
+
+{% block body %}
+<div class="row">
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-info">
+            <div class="inner">
+                <h3 id="movies-count">{{ movies }}</h3>
+                <p>Movies</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-bag"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-success">
+            <div class="inner">
+                <h3 id="cinemas-count">{{ cinemas }}</h3>
+                <p>Cinemas</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-warning">
+            <div class="inner">
+                <h3 id="users-count">{{ users }}</h3>
+                <p>User Registrations</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-person-add"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-danger">
+            <div class="inner">
+                <h3 id="pages-count">{{ pages }}</h3>
+                <p>Pages</p>
+            </div>
+            <div class="icon">
+                <i class="ion ion-pie-graph"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-chart-pie mr-1"></i>
+                    Gender Distribution
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="chart-container" style="position: relative; height: 300px;">
+                    <canvas id="gender-chart-canvas"></canvas>
+                </div>
+
+                <div class="mt-3 text-center">
+                    <span class="mr-4">
+                        <i class="fas fa-square text-primary"></i>
+                        Male: <span id="male-count">{{ male }}</span>
+                    </span>
+                    <span>
+                        <i class="fas fa-square text-danger"></i>
+                        Female: <span id="female-count">{{ female }}</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-chart-bar mr-1"></i>
+                    Weekly Ticket Sales
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="chart-container" style="position: relative; height: 300px;">
+                    <canvas id="weekly-tickets-chart"></canvas>
+                </div>
+
+                <div class="mt-3 text-center">
+                    <span class="mr-4">
+                        <i class="fas fa-square" style="color: #ffc107;"></i>
+                        Booked
+                    </span>
+                    <span>
+                        <i class="fas fa-square" style="color: #28a745;"></i>
+                        Bought
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+  const initialGenderData = {
+    male: {{ male }},
+    female: {{ female }}
+  };
+
+  // Weekly tickets data
+  const initialWeekData = {{ week_data|safe }};
+</script>
+
+<script src="{% static 'js/statistics.js' %}"></script>
+
+{% endblock %}

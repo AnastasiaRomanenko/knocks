@@ -1,0 +1,46 @@
+{% extends "adminlte/base.html" %}
+{% load static %}
+
+{% block body %}
+<div class="container mt-4">
+    <div style="display: inline-block; width: 100%;">
+        <div style="float: left;">
+            <h2 class="mb-3">All Cinema</h2>
+        </div>
+        <div style="float: right;">
+            <a href="{% url 'cms:create_cinema' %}" class="btn btn-success">+ Add Cinema</a>
+        </div>
+    </div>
+
+    {% if cinemas %}
+    <div class="row">
+        {% for cinema in cinemas %}
+        <div class="col-md-5 mb-5">
+            <div class="card shadow-sm h-60 text-center border-primary" style="border-radius: 7px; width: 270px;">
+                {% if cinema.logo %}
+                <img src="{{ cinema.logo.url }}" class="card-img-top" alt="{{ cinema.title }}" style="height: 180px; width: 270px; border-radius: 7px; object-fit: fill;">
+                {% else %}
+                <img src="{% static 'img/no-image.png' %}" class="card-img-top" alt="No logo" style="height: 180px; width: 270px; border-radius: 7px; object-fit: fill;">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-text mb-3">{{ cinema.title }}</h5>
+                    <div>
+                        <a href="{% url 'cms:update_cinema' cinema.id %}" class="btn"><i class="fa fa-pen"></i></a>
+                        <form method="POST" action="{% url 'cms:delete_cinema' cinema.id %}" style="display: inline;">
+                        {% csrf_token %}
+                            <button type="submit" class="btn"
+                                    onclick="return confirm('Are you sure you want to delete this cinema?');">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>No cinemas found.</p>
+    {% endif %}
+</div>
+{% endblock %}

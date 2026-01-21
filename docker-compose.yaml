@@ -1,0 +1,94 @@
+services:
+  postgres_db:
+    build:
+      context: ./deploy/postgres
+      dockerfile: Dockerfile
+    container_name: kinocms_postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - kinocms_network
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: kinocms_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - kinocms_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  backend:
+    build:
+      context: .
+      dockerfile: ./deploy/backend/Dockerfile
+    container_name: kinocms_backend
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - .:/usr/src/app
+      - static_volume:/usr/src/app/static
+      - media_volume:/usr/src/app/media
+    ports:
+      - "8000:8000"
+    networks:
+      - kinocms_network
+    restart: unless-stopped
+
+  celery_worker:
+    build:
+      context: .
+      dockerfile: ./deploy/backend/Dockerfile
+    container_name: kinocms_celery_worker
+    command: celery -A config_celery.celery worker --loglevel=info --concurrency=4
+    depends_on:
+      - backend
+      - redis
+      - postgres_db
+    volumes:
+      - .:/usr/src/app
+      - media_volume:/usr/src/app/media
+    networks:
+      - kinocms_network
+    restart: unless-stopped
+
+  celery_beat:
+    build:
+      context: .
+      dockerfile: ./deploy/backend/Dockerfile
+    container_name: kinocms_celery_beat
+    command: celery -A config.celery beat --loglevel=info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    depends_on:
+      - backend
+      - redis
+      - postgres_db
+    volumes:
+      - .:/usr/src/app
+    networks:
+      - kinocms_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  static_volume:
+  media_volume:
+
+networks:
+  kinocms_network:
+    driver: bridge
