@@ -45,8 +45,6 @@ super:
 	$(MANAGE) createsuperuser
 
 # Celery commands
-beat:
-	celery -A config_celery.celery beat -l INFO --scheduler django_celery_beat.schedulers:DatabaseScheduler
 
 worker:
 	celery -A config_celery.celery worker --concurrency=4 --pool=threads -l INFO

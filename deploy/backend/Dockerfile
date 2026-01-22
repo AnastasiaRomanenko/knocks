@@ -9,7 +9,7 @@ ENV PYTHONUNBUFFERED=1 \
 # Create directories
 RUN mkdir -p $PYTHONPATH
 RUN mkdir -p $PYTHONPATH/static
-RUN mkdir -p $PYTHONPATH/media
+RUN mkdir -p $PYTHONPATH/gallery
 
 # Set working directory
 WORKDIR $PYTHONPATH

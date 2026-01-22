@@ -44,7 +44,7 @@ services:
     volumes:
       - .:/usr/src/app
       - static_volume:/usr/src/app/static
-      - media_volume:/usr/src/app/media
+      - gallery_volume:/usr/src/app/gallery
     ports:
       - "8000:8000"
     networks:
@@ -63,23 +63,7 @@ services:
       - postgres_db
     volumes:
       - .:/usr/src/app
-      - media_volume:/usr/src/app/media
-    networks:
-      - kinocms_network
-    restart: unless-stopped
-
-  celery_beat:
-    build:
-      context: .
-      dockerfile: ./deploy/backend/Dockerfile
-    container_name: kinocms_celery_beat
-    command: celery -A config.celery beat --loglevel=info --scheduler django_celery_beat.schedulers:DatabaseScheduler
-    depends_on:
-      - backend
-      - redis
-      - postgres_db
-    volumes:
-      - .:/usr/src/app
+      - gallery_volume:/usr/src/app/gallery
     networks:
       - kinocms_network
     restart: unless-stopped
@@ -87,7 +71,7 @@ services:
 volumes:
   postgres_data:
   static_volume:
-  media_volume:
+  gallery_volume:
 
 networks:
   kinocms_network:

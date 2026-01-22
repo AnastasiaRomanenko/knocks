@@ -18,28 +18,38 @@ from src.main.models import Timetable, Booking
 def main(request):
     main_page = MainPage.objects.first()
     background_banner = BackgroundBanner.objects.first()
-    banner = Banner.objects.filter(banner_type="top").first()
-    speed = banner.speed * 1000
-    content_first = Content.objects.filter(banner=banner.pk).order_by('-id').first()
+    top_banner = Banner.objects.filter(banner_type="top").first()
+    top_speed = top_banner.speed * 1000
+    top_content_first = Content.objects.filter(banner=top_banner.pk).order_by('-id').first()
+
+    news_banner = Banner.objects.filter(banner_type="news_promotions").first()
+    news_speed = news_banner.speed * 1000
+    news_content_first = Content.objects.filter(banner=news_banner.pk).order_by('-id').first()
+
     today = date.today()
     current_movies = Movie.objects.filter(release_date__lte=today).order_by('-release_date')
     future_movies = Movie.objects.filter(release_date__gt=today).order_by('release_date')
-    if content_first:
-        content_rest = Content.objects.filter(banner=banner.pk).exclude(id=content_first.pk).order_by('-id')
+    if top_content_first and news_content_first:
+        top_content_rest = Content.objects.filter(banner=top_banner.pk).exclude(id=top_content_first.pk).order_by('-id')
+        news_content_rest =Content.objects.filter(banner=news_banner.pk).order_by('-id')
         return render(
             request,
             "main/main_page/main_page.html",
             {"main_page": main_page,
-            "content_first": content_first,
-            "content_rest": content_rest,
-            "speed": speed,
+            "top_content_first": top_content_first,
+            "top_content_rest": top_content_rest,
+            "top_speed": top_speed,
+            "news_content_first": news_content_first,
+            "news_content_rest": news_content_rest,
+            "news_speed": news_speed,
             "background_banner": background_banner,
             "current_movies": current_movies,
             "future_movies": future_movies,},)
     else:
         return render(request,
             "main/main_page/main_page.html",
-            {"speed": speed,
+            {"top_speed": top_speed,
+             "news_speed": news_speed,
              "background_banner": background_banner,
              "current_movies": current_movies,
              "future_movies": future_movies,},)

@@ -2,20 +2,51 @@ services:
   postgres_db:
     env_file:
       - dev.env
+    ports: []
 
   redis:
     env_file:
       - dev.env
+    ports: []
 
   backend:
     env_file:
       - dev.env
-    command: make run-dev
+    volumes:
+      - static_volume:/usr/src/app/static
+      - gallery_volume:/usr/src/app/gallery
+    command: >
+      sh -lc "
+      python manage.py migrate --noinput &&
+      python manage.py collectstatic --noinput --clear &&
+      gunicorn config.wsgi:application
+        --bind 0.0.0.0:8000
+        --workers 3
+        --timeout 120
+        --access-logfile -
+        --error-logfile -
+        --log-level info
+      "
 
   celery_worker:
     env_file:
       - dev.env
+    volumes:
+      - gallery_volume:/usr/src/app/gallery
+    command: celery -A config_celery.celery worker --loglevel=info --concurrency=4
 
-  celery_beat:
-    env_file:
-      - dev.env
+  nginx:
+    build:
+      context: ./deploy/nginx
+      dockerfile: local.Dockerfile
+    container_name: kinocms_nginx
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    volumes:
+      - static_volume:/usr/src/app/static
+      - gallery_volume:/usr/src/app/gallery
+    networks:
+      - kinocms_network
+    restart: unless-stopped

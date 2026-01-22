@@ -13,7 +13,7 @@ services:
       - "80:80"
     volumes:
       - static_volume:/usr/src/app/static
-      - media_volume:/usr/src/app/media
+      - gallery_volume:/usr/src/app/gallery
     networks:
       - kinocms_network
     restart: unless-stopped
@@ -24,9 +24,5 @@ services:
     command: make run-local
 
   celery_worker:
-    env_file:
-      - local.env
-
-  celery_beat:
     env_file:
       - local.env
